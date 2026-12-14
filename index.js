@@ -20,14 +20,7 @@ const PORT = process.env.PORT || 3000
 
 //default middleware
 
-app.use(express.json())
-app.use(cookieParser())
-const allowedOrigins = [
-  process.env.FRONTEND_URL, // The one from Render Env
-  "https://lms-frontend-s3ac.vercel.app", // Your current Vercel URL
-  "https://lms-frontend-5p1p.vercel.app", // Your old Vercel URL
-  "http://localhost:5173"                 // Local testing
-];
+
 app.use(express.json());
 app.use(cookieParser());
 
