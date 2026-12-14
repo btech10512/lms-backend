@@ -47,6 +47,9 @@ app.use(cors({
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"]
 }));
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'ok' });
+});
 app.use("/api/v1/media",mediaRoute)
 app.use("/api/v1/user",userRoute)
 app.use("/api/v1/course",courseRoute)
