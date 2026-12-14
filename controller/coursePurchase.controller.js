@@ -3,6 +3,7 @@ import Razorpay from "razorpay";
 import { Course } from "../models/course.model.js";
 import { CoursePurchase } from "../models/coursePurchase.model.js";
 import { User } from "../models/user.model.js";
+import mongoose from "mongoose";
 
 const razorpay = new Razorpay({
   key_id: process.env.RAZORPAY_API_KEY,
@@ -12,10 +13,17 @@ const razorpay = new Razorpay({
 export const createCheckoutSession = async (req, res) => {
   try {
     const userId = req.id;
-    const { courseId } = req.body;
+    const rawCourseId = req.body?.courseId;
+    const courseId =
+      typeof rawCourseId === "object" && rawCourseId !== null
+        ? rawCourseId.courseId
+        : rawCourseId;
 
-    if (!courseId) {
-      return res.status(400).json({ success: false, message: "Course ID is required" });
+    if (!courseId || !mongoose.isObjectIdOrHexString(courseId)) {
+      return res.status(400).json({
+        success: false,
+        message: "Valid Course ID is required",
+      });
     }
 
     const course = await Course.findById(courseId);
