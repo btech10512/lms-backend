@@ -28,25 +28,25 @@ const allowedOrigins = [
   "https://lms-frontend-5p1p.vercel.app", // Your old Vercel URL
   "http://localhost:5173"                 // Local testing
 ];
+app.use(express.json());
+app.use(cookieParser());
 
-app.use(cors({
-  origin: function (origin, callback) {
-    // allow requests with no origin (like mobile apps or curl requests)
-    if (!origin) return callback(null, true);
-    
-    // Check if the origin is in our allowed list or matches a vercel.app domain
-    const isAllowed = allowedOrigins.includes(origin) || origin.endsWith(".vercel.app");
-    
-    if (isAllowed) {
-      callback(null, true);
-    } else {
-      callback(new Error('Not allowed by CORS'));
-    }
-  },
-  credentials: true,
-  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization"]
-}));
+const allowedOrigins = [
+  process.env.FRONTEND_URL,
+  "https://lms-frontend-s3ac.vercel.app",
+  "https://lms-frontend-5p1p.vercel.app",
+  /^https:\/\/lms-frontend-5p1p-.*\.vercel\.app$/,
+  "http://localhost:5173",
+].filter(Boolean);
+
+app.use(
+  cors({
+    origin: allowedOrigins,
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
 app.get('/health', (req, res) => {
   res.status(200).json({ status: 'ok' });
 });
